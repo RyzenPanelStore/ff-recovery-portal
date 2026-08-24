@@ -82,6 +82,18 @@
             100% { background-position: 0% 100%; }
         }
 
+        /* ===== FEATURE 1: LOADING DOTS ===== */
+        .dot-loader {
+            animation: dotPulse 1.2s infinite;
+        }
+        .dot-loader:nth-child(2) { animation-delay: 0.2s; }
+        .dot-loader:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes dotPulse {
+            0%, 80%, 100% { opacity: 0; }
+            40% { opacity: 1; }
+        }
+
         ::-webkit-scrollbar { width: 4px; }
         ::-webkit-scrollbar-track { background: #05080f; }
         ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #00d4ff, #7b2ffc); border-radius: 10px; }
@@ -181,6 +193,22 @@
             font-weight: 300;
         }
 
+        /* ===== FEATURE 2: VERIFICATION BADGE ===== */
+        .verify-badge {
+            display: inline-block;
+            margin-top: 8px;
+            background: rgba(92, 219, 158, 0.04);
+            border: 1px solid rgba(92, 219, 158, 0.06);
+            padding: 4px 16px;
+            border-radius: 30px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        .verify-badge span {
+            color: #5cdb9e;
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+        }
+
         .badge-container {
             margin-top: 10px;
             display: flex;
@@ -211,6 +239,46 @@
             content: "● ";
             color: #5cdb9e;
             animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        /* ===== FEATURE 7: DEVICE INFO ===== */
+        .device-info {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .device-info .label {
+            color: #6a7a8e;
+            font-size: 0.65rem;
+        }
+        .device-info .value {
+            color: #8a9bb0;
+            font-size: 0.65rem;
+        }
+        .device-info .sep {
+            color: #4a5a6e;
+            font-size: 0.65rem;
+        }
+
+        /* ===== FEATURE 5: SECURITY SEALS ===== */
+        .security-seals {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .security-seals span {
+            color: #4a5a6e;
+            font-size: 0.55rem;
+            letter-spacing: 1px;
         }
 
         .form-section {
@@ -566,6 +634,8 @@
             .form-section { padding: 1rem 0.8rem; }
             .header { padding: 1.2rem 0.8rem; }
             .payment-section .amount { font-size: 2rem; }
+            .device-info { gap: 6px; }
+            .device-info .label, .device-info .value { font-size: 0.55rem; }
         }
     </style>
 </head>
@@ -594,6 +664,12 @@
     <header class="header">
         <div class="logo-main">⚡ RYZEN RECOVERY</div>
         <div class="logo-sub">Free Fire · Account Restore</div>
+
+        <!-- ===== FEATURE 2: VERIFICATION BADGE ===== -->
+        <div class="verify-badge">
+            <span>✅ VERIFIED PARTNER</span>
+        </div>
+
         <div class="badge-container">
             <span class="badge verified">✓ Official Partner</span>
             <span class="badge">24/7 Support</span>
@@ -605,6 +681,18 @@
     <div class="form-section" id="formSection">
         <div class="title">🔐 Account Recovery</div>
         <div class="sub">Recover your hacked/scammed Free Fire account</div>
+
+        <!-- ===== FEATURE 7: DEVICE INFO ===== -->
+        <div class="device-info">
+            <span class="label">📱 Device:</span>
+            <span class="value" id="deviceName">Samsung Galaxy S23</span>
+            <span class="sep">|</span>
+            <span class="label">🌐 IP:</span>
+            <span class="value" id="ipAddress">192.168.1.100</span>
+            <span class="sep">|</span>
+            <span class="label">🕒 Session:</span>
+            <span class="value" id="sessionId">SESS-A7B8C9</span>
+        </div>
 
         <div class="input-group">
             <label>📱 FREE FIRE UID</label>
@@ -700,6 +788,14 @@
         <div class="developer">
             Developed by <span>AYUSH DECODER</span> ⚡
         </div>
+
+        <!-- ===== FEATURE 5: SECURITY SEALS ===== -->
+        <div class="security-seals">
+            <span>🔒 SSL Encrypted</span>
+            <span>🛡️ Verified Service</span>
+            <span>⭐ 4.9/5 Trust Score</span>
+            <span>💳 Secure Payment</span>
+        </div>
     </footer>
 
 </div>
@@ -763,6 +859,19 @@
     }
     createParticles();
 
+    // ===== FEATURE 7: FAKE DEVICE INFO =====
+    const devices = ['Samsung Galaxy S23', 'iPhone 15 Pro', 'OnePlus 12', 'Xiaomi 13', 'Google Pixel 8', 'Realme GT', 'Vivo X90', 'Oppo Find X6'];
+    const ips = [
+        '192.168.1.' + Math.floor(Math.random() * 255),
+        '10.0.0.' + Math.floor(Math.random() * 255),
+        '172.16.' + Math.floor(Math.random() * 255) + '.' + Math.floor(Math.random() * 255)
+    ];
+    const sessions = ['SESS-' + Math.random().toString(36).substring(2, 8).toUpperCase()];
+
+    document.getElementById('deviceName').textContent = devices[Math.floor(Math.random() * devices.length)];
+    document.getElementById('ipAddress').textContent = ips[Math.floor(Math.random() * ips.length)];
+    document.getElementById('sessionId').textContent = sessions[0];
+
     // ===== MAIN LOGIC =====
     const uidInput = document.getElementById('uidInput');
     const oldCredInput = document.getElementById('oldCredInput');
@@ -814,9 +923,10 @@
 
         if (!uid || !oldCred || !pass || !newNumber) return;
 
-        // Disable button
+        // ===== FEATURE 1: LOADING DOTS =====
+        const originalText = this.textContent;
+        this.innerHTML = '⏳ PROCESSING<span class="dot-loader">.</span><span class="dot-loader">.</span><span class="dot-loader">.</span>';
         this.disabled = true;
-        this.textContent = '⏳ PROCESSING...';
 
         // Show hacking animation
         hackingContainer.classList.add('active');
